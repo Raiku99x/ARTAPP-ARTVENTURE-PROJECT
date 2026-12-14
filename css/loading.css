@@ -1,0 +1,74 @@
+/* ===== no blue tap flash, no long-press menu, no dragging of pictures ===== */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+img,canvas,svg{-webkit-user-drag:none}
+canvas,button,img{outline:none}
+button{touch-action:manipulation}
+button:focus:not(:focus-visible){outline:none}
+::selection{background:transparent}
+
+/* ===== phones: skip the costly effects that are hard to see ===== */
+@media (pointer:coarse){
+ #ui{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+
+/* ===== loading screen ===== */
+#ld{position:fixed;inset:0;z-index:2000;overflow:hidden;background:#140c24;color:#f6e6bd;font-family:Georgia,'Times New Roman',serif;opacity:1;transition:opacity .28s ease;cursor:pointer;touch-action:none}
+#ld[hidden]{display:none}
+#ld.out{opacity:0}
+#ldbg{position:absolute;inset:0;background:#140c24 center/cover no-repeat;transform:scale(1.02);will-change:transform}
+#ld.zoomin #ldbg{animation:ldin var(--dur,2.6s) cubic-bezier(.45,0,.75,1) forwards}
+#ld.zoomout #ldbg{animation:ldout var(--dur,2.6s) ease-out forwards}
+@keyframes ldin{from{transform:scale(1.02)}to{transform:scale(1.28)}}
+@keyframes ldout{from{transform:scale(1.22)}to{transform:scale(1.02)}}
+#ldshade{position:absolute;inset:0;background:linear-gradient(rgba(12,6,24,.6),transparent 24%,transparent 46%,rgba(12,6,24,.93) 100%)}
+#ldflash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--dx,50%) var(--dy,55%),#fff6d5 0%,#ffd98a 25%,rgba(255,200,110,0) 70%)}
+#ld.enter #ldflash{animation:ldfl .5s ease-in forwards}
+@keyframes ldfl{to{opacity:.9}}
+#ldtop{position:absolute;left:0;right:0;top:calc(10px + env(safe-area-inset-top,0px));text-align:center;text-shadow:0 2px 6px #000}
+#ldtitle{font-weight:700;font-size:clamp(18px,4.4vmin,36px);color:#ffd98a;letter-spacing:.02em}
+#ldsub{font-style:italic;font-size:clamp(11px,2.4vmin,18px);opacity:.9}
+#ld.boot #ldtitle{font-size:clamp(24px,7vmin,58px)}
+#ldbottom{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(94vw,720px)}
+#ldtip{display:flex;gap:12px;align-items:center;padding:10px 14px;border:2px solid #e2b560;border-radius:16px;background:linear-gradient(rgba(77,50,128,.95),rgba(29,17,50,.96));box-shadow:0 8px 24px rgba(0,0,0,.5);text-align:left;min-height:64px}
+#ldface{flex:none;width:clamp(44px,11vmin,72px);height:clamp(44px,11vmin,72px);border-radius:50%;border:2px solid #e2b560;background:#2c1b48 center/cover no-repeat}
+#ldwho{font-weight:700;color:#ffd98a;font-size:clamp(13px,2.8vmin,19px)}
+#ldrole{margin-left:8px;font-size:clamp(10px,2vmin,13px);opacity:.75;font-style:italic}
+#ldtext{margin:3px 0 0;font-size:clamp(13px,3vmin,19px);line-height:1.35}
+#ldtext b{color:#ffe29a}
+#ldbody{animation:ldtipin .3s ease-out}
+@keyframes ldtipin{from{opacity:0;transform:translateY(5px)}}
+#ldbar{position:relative;height:12px;margin:34px 6px 0;border:2px solid #e2b560;border-radius:99px;background:#1d1132}
+#ldfill{position:absolute;inset:1px;border-radius:99px;background:linear-gradient(90deg,#d9a441,#ffe29a);transform-origin:left;transform:scaleX(0)}
+#ldrun{position:absolute;bottom:6px;left:0;width:34px;height:50px;margin-left:-17px;background:left center/600% 100% no-repeat;animation:ldrun .6s steps(6) infinite}
+@keyframes ldrun{from{background-position-x:0}to{background-position-x:120%}}
+#ldhint{margin-top:6px;text-align:center;font-size:clamp(11px,2.2vmin,15px);text-shadow:0 1px 4px #000}
+body.loading #fsb,body.loading #fst,body.loading #adm{visibility:hidden}
+@media (max-height:420px){#ldsub{display:none}#ldbar{margin-top:26px}#ldtip{padding:6px 12px;min-height:0}#ldrun{width:26px;height:38px;margin-left:-13px}}
+@media (orientation:portrait){#ldtip{min-height:110px}#ld.boot #ldtitle{margin-top:4vh}}
+@media (prefers-reduced-motion:reduce){#ld #ldbg{animation:none!important}#ld.enter #ldflash{animation:none}}
+
+/* keep the full-screen button from covering popups */
+body.uiopen #fsb{display:none}
+
+/* ===== full screen game: no white border ===== */
+html,body,:root{background:#0d0718!important;color-scheme:dark}
+:root{padding:0!important}
+body{gap:0;position:fixed;inset:0;width:100%;height:100%}
+#hint{display:none}
+canvas,#ts{border-radius:0!important}
+/* Sideways: fill the screen. The picture may stretch by up to 16% to fit;
+   on very different shapes (tablets) the leftover is dark instead of distorted. */
+@media (orientation:landscape){
+ #wrap{aspect-ratio:auto;width:min(100vw,232vh);height:min(100vh,58vw)}
+ @supports (height:100dvh){#wrap{width:min(100vw,232dvh);height:min(100dvh,58vw)}}
+}
+
+/* start screen: keep the full-screen button off the logo */
+body:has(#ts:not([hidden])) #fsb{left:auto;right:calc(8px + env(safe-area-inset-right,0px));transform:none}
+
+/* start screen: invite the player to tap Full screen (it never blocks the menu) */
+body:has(#ts:not([hidden])) #fsb:not([hidden]){animation:fsbig .7s ease-in-out infinite alternate}
+body:has(#ts:not([hidden])) #fsb::after{content:'▲ Tap me for the best view!';position:absolute;top:calc(100% + 10px);right:0;padding:7px 12px;border-radius:12px;border:2px solid #fff3c4;background:linear-gradient(#ffe9a8,#e0a93c);color:#2a1440;font:800 12px system-ui,sans-serif;width:138px;box-sizing:border-box;white-space:normal;text-align:center;line-height:1.3;box-shadow:0 6px 14px rgba(0,0,0,.45);pointer-events:none;animation:fsnudge .7s ease-in-out infinite alternate}
+@keyframes fsbig{from{scale:1;box-shadow:0 0 4px #ffd98a}to{scale:1.07;box-shadow:0 0 22px 6px #ffd98a}}
+@keyframes fsnudge{from{translate:0 0}to{translate:0 6px}}
+@media (prefers-reduced-motion:reduce){#fsb,#fsb::after{animation:none!important}}

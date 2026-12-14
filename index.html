@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARTVENTURE: Journey Through the World of Art</title>
+<meta name="theme-color" content="#0d0718">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/ui/icon-192.png">
+<link rel="apple-touch-icon" href="assets/ui/icon-180.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preload" as="image" href="assets/loading/museum.webp">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/loading.css">
+</head>
+<body>
+<div id="ld" class="boot" role="status" aria-label="Loading">
+ <div id="ldbg"></div><div id="ldshade"></div><div id="ldflash"></div>
+ <div id="ldtop"><div id="ldtitle">ARTVENTURE</div><div id="ldsub">Journey Through the World of Art</div></div>
+ <div id="ldbottom">
+  <div id="ldtip"><div id="ldface"></div><div id="ldbody"><span id="ldwho"></span><span id="ldrole"></span><p id="ldtext"></p></div></div>
+  <div id="ldbar"><div id="ldfill"></div><div id="ldrun"></div></div>
+  <div id="ldhint">Loading…</div>
+ </div>
+</div>
+<div id="wrap"><canvas id="c" width="900" height="450"></canvas><div id="pad"><div class="dp"><span class="b" data-k="left"></span><span class="b" data-k="right"></span></div><div class="ac"><span class="b" data-k="bag"></span><span class="b" data-k="notes"></span><span class="b" data-k="act"></span><span class="b" data-k="atk"></span><span class="b big" data-k="jump"></span></div></div><button id="skip" onclick="mgSkip()">⏭ Skip minigame</button><div id="ui"></div></div>
+<div id="rot">📱 Rotate your phone sideways for the best view</div>
+<div id="hint">← → / A D move · Space / W jump · J / X paint attack · E interact · N notes · B bag · R restart · L / Esc lobby</div>
+
+
+
+
+
+<button id="fsb" aria-label="Full screen" title="Full screen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button>
+<div id="fst" hidden><div><img alt="">Tap the glowing button for full screen</div></div>
+<noscript>Please turn on JavaScript to play.</noscript>
+<script defer src="js/tips.js"></script>
+<script defer src="js/loading.js"></script>
+<script defer src="js/perf.js" data-part></script>
+<script defer src="js/data/assets-01.js" data-part></script>
+<script defer src="js/data/assets-02.js" data-part></script>
+<script defer src="js/data/assets-03.js" data-part></script>
+<script defer src="js/data/assets-04.js" data-part></script>
+<script defer src="js/data/assets-05.js" data-part></script>
+<script defer src="js/data/assets-06.js" data-part></script>
+<script defer src="js/data/assets-07.js" data-part></script>
+<script defer src="js/data/assets-08.js" data-part></script>
+<script defer src="js/data/assets-09.js" data-part></script>
+<script defer src="js/input.js" data-part></script>
+<script defer src="js/slimes.js" data-part></script>
+<script defer src="js/icons.js" data-part></script>
+<script defer src="js/game.js" data-part></script>
+<script defer src="js/fullscreen.js" data-part></script>
+<script defer src="js/hooks.js" data-part></script>
+<script defer src="js/music.js" data-part></script>
+<script defer src="js/sfx.js" data-part></script>
+</body>
+</html>
